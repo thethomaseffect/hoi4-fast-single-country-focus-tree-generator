@@ -101,6 +101,7 @@ Documents/Paradox Interactive/Hearts of Iron IV/mod/
   [slug]/
     descriptor.mod
     thumbnail.png
+    workshop.txt
     common/national_focus/<original filename(s)>
 ```
 
@@ -124,7 +125,7 @@ Dependencies are the display names of every playset mod that has a `common/natio
 
 Tags written on generated mods: `National Focuses`, `Utilities`.
 
-Reruns delete leftover `{last_mod_slug}_{tag}_fast_focus_tree` folders, `.mod` files, and launcher rows for that country, then recreate the same folder. Back up a hand-edited `thumbnail.png` first.
+Reruns delete leftover `{last_mod_slug}_{tag}_fast_focus_tree` folders, `.mod` files, and launcher rows for that country, then recreate the same folder. Back up a hand-edited `thumbnail.png` first. `workshop.txt` is regenerated each run (Steam copy-paste BBCode; HOI4 ignores it).
 
 ## Focus cost rules
 
@@ -173,6 +174,7 @@ Used only when `country_tags` is not set and `all_countries` is false.
 - `src/game.py` — launcher DB, playset, load-order resolve, saves, flags
 - `src/thumbnail.py` — 512x512 templates, flag aspect check, slot overlay
 - `src/generate.py` — orchestration and file output
+- `src/workshop.py` — Steam Workshop BBCode written to each generated `workshop.txt`
 - `mod_name_alias.yaml` — last-editor display name → generated-mod title prefix (`Old World Blues: OWB`)
 - `assets/thumbnail_templates/` — bundled `template_vanilla` and `template_owb` frames
 

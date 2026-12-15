@@ -1,0 +1,37 @@
+[h1]AI usage warning[/h1]
+[b]This tool and the mods it generates were built with AI assistance.[/b] If you do not want AI-authored mods, or you do not want to maintain submods against an AI-assisted codebase, do not use this generator or subscribe to mods produced by it.
+
+Bug reports belong on [url=https://github.com/thethomaseffect/hoi4-fast-single-country-focus-tree-generator/issues]GitHub issues[/url], not in Workshop comments.
+
+[h1]What this is[/h1]
+A Python tool that builds [b]one local HOI4 mod per country[/b]. That mod rewrites only that country's national focus tree so a selected focus completes at the start of the [b]next in-game day[/b] (cost 0). It does not speed up every country in the playset.
+
+Vanilla console cheats and generic "fast focus" mods hit every tag. This does not.
+
+[h1]How it stays compatible[/h1]
+[list]
+[*] It reads your [b]actual playset load order[/b] and copies the focus tree the game would load for that tag
+[*] Generated mods [b]do not[/b] use replace_path on common/national_focus (that would wipe everyone else's trees)
+[*] Dependencies are the focus-altering mods in your playset, in playset order
+[*] Re-run the tool after OWB or other focus mods update
+[/list]
+[b]Where it can conflict[/b]
+[list]
+[*] Hand-editing a generated mod, then re-running the tool (it overwrites that country's generated folder)
+[*] Another fast-focus mod that replace_paths the whole national_focus folder
+[*] Uploading a generated tree and never regenerating after the parent overhaul updates
+[/list]
+
+[h1]Examples on the Workshop[/h1]
+[list]
+[*] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3794913936]OWB New California Republic Fast Focus Tree[/url]
+[*] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3794913445]Germany Fast Focus Tree[/url]
+[/list]
+
+[h1]Source[/h1]
+[url=https://github.com/thethomaseffect/hoi4-fast-single-country-focus-tree-generator]GitHub: HOI4 Single Country Focus Tree Generator[/url]
+
+If you play Old World Blues and want cheats built for OWB systems (caps, nodes, coring, Servebots) instead of Cheat Mods Combined, use [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3798489958]OWB - The House Always Wins[/url].
+
+[h1]Credits[/h1]
+Generated Workshop mods should keep a credit to this tool. Thumbnail templates are CC0; generated trees still contain focus text and structure from vanilla or the overhaul you generated from (Old World Blues, etc.).

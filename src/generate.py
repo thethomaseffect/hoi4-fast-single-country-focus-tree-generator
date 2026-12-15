@@ -47,6 +47,8 @@ class GeneratedMod:
     last_mod_name: str
     files_written: int
     costs_changed: int
+    source_files: list[str]
+    tree_ids: list[str]
 
 
 def _target_tags(options: Options, paths: GamePaths, playset: Playset) -> list[str]:
@@ -76,11 +78,32 @@ def _supported_version(paths: GamePaths, plan: CountryFocusPlan) -> str:
 
 
 def _allowed_spans(path: Path, tree_ids: list[str]) -> list[tuple[int, int]]:
+    """Return the selected tree plus focus definitions stored beside it.
+
+    Most focus definitions live inside ``focus_tree`` blocks. Some mods
+    (notably Kaiserreich) also declare ``shared_focus`` and ``joint_focus``
+    blocks at file scope, outside any focus_tree. Those definitions are part
+    of the selected file and must be rewritten too.
+    """
     root = parse_pdx_file(path)
     trees = focus_trees_in_file(root)
     if tree_ids:
-        return [(tree.start, tree.end) for tree in trees if tree.tree_id in tree_ids]
-    return [(tree.start, tree.end) for tree in trees]
+        spans = [
+            (tree.start, tree.end)
+            for tree in trees
+            if tree.tree_id in tree_ids
+        ]
+    else:
+        spans = [(tree.start, tree.end) for tree in trees]
+
+    # These are top-level definitions in a number of large overhaul mods.
+    # Keep them scoped to the file supplying the selected tree, rather than
+    # rewriting unrelated focus files from the playset.
+    for key, value in root.items:
+        if key in {"shared_focus", "joint_focus"} and hasattr(value, "start") and hasattr(value, "end"):
+            spans.append((value.start, value.end))
+
+    return spans
 
 
 def _write_focus_files(plan: CountryFocusPlan, dest_focus_dir: Path, focus_time: float) -> tuple[int, int]:
@@ -105,7 +128,7 @@ def write_country_mod(
     country_name: str,
     aliases: dict[str, str] | None = None,
 ) -> GeneratedMod:
-    folder_name = generated_mod_folder_name(plan.last_mod_name, plan.tag)
+    folder_name = generated_mod_folder_name(plan.last_mod_name, plan.tag, aliases)
     display_name = generated_mod_display_name(country_name, plan.last_mod_name, aliases)
     stale_folders = stale_generated_folders(paths, plan.tag, folder_name)
     remote_file_id = remote_file_id_for_mod(paths.mods, folder_name)
@@ -171,6 +194,8 @@ def write_country_mod(
         last_mod_name=plan.last_mod_name,
         files_written=files_written,
         costs_changed=costs_changed,
+        source_files=[loaded.relative_name for loaded in plan.files],
+        tree_ids=list(plan.tree_ids),
     )
 
 

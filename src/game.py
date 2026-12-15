@@ -443,8 +443,15 @@ def latest_save_tag(paths: GamePaths, save_game_location: Path | None = None) ->
     )
 
 
-def generated_mod_folder_name(last_mod_name: str, tag: str) -> str:
-    return f"{slugify(last_mod_name)}_{tag.lower()}_fast_focus_tree"
+def generated_mod_folder_name(
+    last_mod_name: str,
+    tag: str,
+    aliases: dict[str, str] | None = None,
+) -> str:
+    """Build a stable folder name, applying an explicit source-mod alias if set."""
+    mapped = _alias_lookup(last_mod_name, aliases or {})
+    folder_source = mapped if mapped else last_mod_name
+    return f"{slugify(folder_source)}_{tag.lower()}_fast_focus_tree"
 
 
 def _alias_lookup(last_mod_name: str, aliases: dict[str, str]) -> str | None:

@@ -144,8 +144,12 @@ def main(argv: list[str] | None = None) -> int:
 
     for item in generated:
         print(
-            f"Created {item.display_name} ({item.folder_name}) from "
-            f"{item.last_mod_name}: {item.files_written} file(s), "
-            f"{item.costs_changed} focus cost(s) updated -> {item.path}"
+            f"Created {item.display_name} [country={item.tag}] "
+            f"from source mod {item.last_mod_name!r}: "
+            f"{item.files_written} focus file(s), "
+            f"{item.costs_changed} focus cost(s) set to the configured value; "
+            f"tree(s)={', '.join(item.tree_ids) or 'all'}; "
+            f"source file(s)={', '.join(item.source_files)} "
+            f"-> {item.path}"
         )
     return 0
